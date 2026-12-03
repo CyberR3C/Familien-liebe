@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Familien-Liebe ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffc4df,#ffe9f2,#ffd4e5);
+    color: #803b5c;
+    text-align: center;
+}
+
+header { padding: 25px 10px; }
+
+h1 {
+    color: #d63384;
+    font-size: 38px;
+    text-shadow: 2px 2px white;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 15px;
+}
+
+.family {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 24px;
+    box-shadow: 0 7px 22px #b85d8950;
+    margin-bottom: 20px;
+}
+
+.person {
+    font-size: 85px;
+    margin: 10px;
+}
+
+.name {
+    font-size: 25px;
+    font-weight: bold;
+    color: #d63384;
+}
+
+.description {
+    font-size: 13px;
+    color: #a76b85;
+}
+
+.love {
+    font-size: 28px;
+    font-weight: bold;
+    color: #e83e8c;
+    margin: 12px;
+}
+
+.bar {
+    height: 20px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#ff4d94,#ffacd0);
+    transition: width .5s;
+}
+
+button {
+    border: 0;
+    background: #ff79ad;
+    color: white;
+    border-radius: 15px;
+    padding: 13px;
+    margin: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    background: #e83e8c;
+}
+
+.gifts {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+}
+
+.gift {
+    background: #fff0f6;
+    color: #a52c67;
+    border: 2px solid #ffc1da;
+    padding: 15px 5px;
+}
+
+.gift span {
+    display: block;
+    font-size: 35px;
+}
+
+select {
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid #ff9fc4;
+    font-size: 16px;
+    margin: 10px;
+}
+
+#message {
+    font-size: 20px;
+    min-height: 55px;
+    color: #d63384;
+    font-weight: bold;
+}
+
+#familyBonus {
+    font-size: 25px;
+    color: #d63384;
+    font-weight: bold;
+}
+
+#surprise {
+    display: none;
+    background: white;
+    border: 3px dashed #ff79ad;
+    border-radius: 25px;
+    padding: 25px;
+    animation: pop .7s;
+}
+
+@keyframes pop {
+    from { transform: scale(.2); }
+    to { transform: scale(1); }
+}
+
+.heart {
+    position: fixed;
+    bottom: 0;
+    pointer-events: none;
+    font-size: 30px;
+    animation: fly 2s forwards;
+}
+
+@keyframes fly {
+    to {
+        transform: translateY(-500px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+footer { padding: 30px; }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>❤️ Familien-Liebe ❤️</h1>
+    <p>Ein Spiel von Raphi für seine Familie!</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>👨‍👩‍👦 Meine Familie</h2>
+        <p>Jeder verdient ganz viel Liebe!</p>
+
+        <div class="family">
+
+            <div class="card">
+                <div class="person">👩🏻</div>
+                <div class="name">Mama Anne</div>
+                <div class="description">
+                    Braune Haare mit blonden Strähnen
+                </div>
+                <div class="love" id="love0">0 % ❤️</div>
+                <div class="bar">
+                    <div class="fill" id="bar0"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="person">👨🏻</div>
+                <div class="name">Papa</div>
+                <div class="description">
+                    Schwarz-braune Haare
+                </div>
+                <div class="love" id="love1">0 % ❤️</div>
+                <div class="bar">
+                    <div class="fill" id="bar1"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="person">👦🏻</div>
+                <div class="name">Raphi</div>
+                <div class="description">
+                    Der Sohn
+                </div>
+                <div class="love" id="love2">0 % ❤️</div>
+                <div class="bar">
+                    <div class="fill" id="bar2"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🎁 Geschenke verteilen</h2>
+
+        <p>Wem möchtest du etwas schenken?</p>
+
+        <select id="target">
+            <option value="0">👩 Mama Anne</option>
+            <option value="1">👨 Papa</option>
+            <option value="2">👦 Raphi</option>
+            <option value="all">👨‍👩‍👦 Ganze Familie</option>
+        </select>
+
+        <div class="gifts">
+
+            <button class="gift" onclick="gift(10,'Blumen','💐')">
+                <span>💐</span>Blumen<br>+10 Liebe
+            </button>
+
+            <button class="gift" onclick="gift(15,'Pralinen','🍫')">
+                <span>🍫</span>Pralinen<br>+15 Liebe
+            </button>
+
+            <button class="gift" onclick="gift(20,'Geschenk','🎁')">
+                <span>🎁</span>Geschenk<br>+20 Liebe
+            </button>
+
+            <button class="gift" onclick="gift(25,'Liebesbrief','💌')">
+                <span>💌</span>Liebesbrief<br>+25 Liebe
+            </button>
+
+            <button class="gift" onclick="gift(15,'Kuscheltier','🧸')">
+                <span>🧸</span>Kuscheltier<br>+15 Liebe
+            </button>
+
+            <button class="gift" onclick="gift(30,'Umarmung','🤗')">
+                <span>🤗</span>Umarmung<br>+30 Liebe
+            </button>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>💬 Familien-Nachricht</h2>
+        <div id="message">
+            „Wir haben dich lieb, Raphi!“ ❤️
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>👨‍👩‍👦 Familien-Liebe</h2>
+        <div id="familyBonus">0 %</div>
+        <div class="bar">
+            <div class="fill" id="familyBar"></div>
+        </div>
+        <p>Der Durchschnitt der Liebesanzeigen!</p>
+    </div>
+
+    <div id="surprise">
+        <h1>🎉 FAMILIEN-LIEBE! 🎉</h1>
+        <div style="font-size:75px">👨‍👩‍👦❤️</div>
+        <h2>Ihr seid eine tolle Familie!</h2>
+        <p>
+            Egal wie viele Geschenke es gibt:
+            Das Wichtigste ist, dass ihr euch lieb habt!
+        </p>
+    </div>
+
+    <button onclick="resetGame()">
+        🔄 Spiel zurücksetzen
+    </button>
+
+</div>
+
+<footer>
+    ❤️ Mit Liebe programmiert von Raphi ❤️
+</footer>
+
+<script>
+
+let love = [0, 0, 0];
+
+const names = ["Mama Anne", "Papa", "Raphi"];
+
+function gift(points, item, emoji) {
+
+    const target = document.getElementById("target").value;
+
+    if (target === "all") {
+
+        for (let i = 0; i < 3; i++) {
+            love[i] = Math.min(100, love[i] + points);
+        }
+
+        document.getElementById("message").innerText =
+            "„Danke Raphi! " + emoji +
+            " Ein Geschenk für die ganze Familie!“ ❤️";
+
+    } else {
+
+        const index = Number(target);
+
+        love[index] = Math.min(100, love[index] + points);
+
+        document.getElementById("message").innerText =
+            "„Danke Raphi! " + emoji +
+            " " + names[index] + " freut sich riesig über " +
+            item + "!“ ❤️";
+    }
+
+    update();
+    hearts();
+}
+
+function update() {
+
+    for (let i = 0; i < 3; i++) {
+
+        document.getElementById("love" + i).innerText =
+            love[i] + " % ❤️";
+
+        document.getElementById("bar" + i).style.width =
+            love[i] + "%";
+    }
+
+    const average = Math.round(
+        (love[0] + love[1] + love[2]) / 3
+    );
+
+    document.getElementById("familyBonus").innerText =
+        average + " %";
+
+    document.getElementById("familyBar").style.width =
+        average + "%";
+
+    document.getElementById("surprise").style.display =
+        average === 100 ? "block" : "none";
+}
+
+function hearts() {
+
+    for (let i = 0; i < 15; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.innerText = ["❤️","💕","💖","💗"][
+            Math.floor(Math.random() * 4)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2000);
+    }
+}
+
+function resetGame() {
+
+    love = [0, 0, 0];
+
+    document.getElementById("message").innerText =
+        "„Wir haben dich lieb, Raphi!“ ❤️";
+
+    update();
+}
+
+</script>
+
+</body>
+</html>
